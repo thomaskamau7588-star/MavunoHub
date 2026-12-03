@@ -1,35 +1,31 @@
 
 import { useState } from "react";
 import { signInWithEmailAndPassword } from "firebase/auth";
+import { Link, useNavigate } from "react-router-dom";
 import { auth } from "../firebase/config";
 
 function Login() {
+  const navigate = useNavigate();
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Handle farmer login
-  async function handleSubmit(e) {
+  const handleLogin = async (e) => {
     e.preventDefault();
     setError("");
-
-    if (!email.trim() || !password.trim()) {
-      setError("Please enter your email and password.");
-      return;
-    }
+    setLoading(true);
 
     try {
-      setLoading(true);
-
       await signInWithEmailAndPassword(auth, email, password);
 
-      alert("Login successful!");
-    } catch (err) {
+      navigate("/dashboard", { replace: true });
+    } catch (error) {
       if (
-        err.code === "auth/invalid-credential" ||
-        err.code === "auth/user-not-found" ||
-        err.code === "auth/wrong-password"
+        error.code === "auth/invalid-credential" ||
+        error.code === "auth/user-not-found" ||
+        error.code === "auth/wrong-password"
       ) {
         setError("Incorrect email or password.");
       } else {
@@ -38,61 +34,86 @@ function Login() {
     } finally {
       setLoading(false);
     }
-  }
+  };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F1F4F3] p-6">
-      <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-md">
+    <div className="flex min-h-screen items-center justify-center bg-[#F1F4F3] px-4 py-8">
+      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
 
-        <h1 className="text-3xl font-bold text-[#176B70] text-center">
+        <div className="mb-8 text-center">
+          <h1 className="text-3xl font-bold text-[#176B70]">
+            MavunoHub
+          </h1>
+
+          <p className="mt-2 text-[#293638]">
+            Growing smarter, harvesting better.
+          </p>
+        </div>
+
+        <h2 className="mb-2 text-2xl font-semibold text-[#293638]">
           Welcome Back
-        </h1>
+        </h2>
 
-        <p className="text-center text-[#293638] mt-2">
-          Login to continue using MavunoHub.
+        <p className="mb-6 text-gray-500">
+          Log in to access your farming dashboard.
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-4">
-          <div>
-            <label className="block mb-2">Email Address</label>
+        <form onSubmit={handleLogin}>
+
+          <div className="mb-5">
+            <label className="mb-2 block font-medium text-[#293638]">
+              Email Address
+            </label>
+
             <input
               type="email"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
-              className="w-full border p-3 rounded-lg outline-none focus:border-[#176B70]"
+              required
+              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#176B70] focus:ring-1 focus:ring-[#176B70]"
             />
           </div>
 
-          <div>
-            <label className="block mb-2">Password</label>
+          <div className="mb-5">
+            <label className="mb-2 block font-medium text-[#293638]">
+              Password
+            </label>
+
             <input
               type="password"
               value={password}
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
-              className="w-full border p-3 rounded-lg outline-none focus:border-[#176B70]"
+              required
+              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#176B70] focus:ring-1 focus:ring-[#176B70]"
             />
           </div>
 
           {error && (
-            <p className="text-red-600 text-sm">{error}</p>
+            <p className="mb-4 text-sm text-red-600">
+              {error}
+            </p>
           )}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#176B70] text-white p-3 rounded-lg hover:bg-[#12565A] disabled:opacity-50"
+            className="w-full rounded-lg bg-[#176B70] py-3 font-semibold text-white transition hover:bg-[#12565A] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {loading ? "Logging in..." : "Login"}
           </button>
+
         </form>
 
-        <p className="text-center mt-6 text-sm">
+        <p className="mt-6 text-center text-sm text-[#293638]">
           Don't have an account?{" "}
-          <a href="/signup" className="text-[#E87961] font-semibold">
+          <Link
+            to="/signup"
+            className="font-semibold text-[#E87961] hover:underline"
+          >
             Sign Up
-          </a>
+          </Link>
         </p>
 
       </div>
