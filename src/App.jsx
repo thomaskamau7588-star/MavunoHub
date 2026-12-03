@@ -1,8 +1,7 @@
-
-import Signup from "./pages/Signup";
+import Login from "./pages/Login.jsx";
 
 function App() {
-  return <Signup />;
+  return <Login />;
 }
 
 export default App;
