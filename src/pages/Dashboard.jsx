@@ -1,26 +1,71 @@
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { signOut } from "firebase/auth";
-import { auth } from "../firebase/config";
-import { useNavigate } from "react-router-dom";
+import { doc, getDoc } from "firebase/firestore";
+import { auth, db } from "../firebase/config";
+import { useNavigate, Link } from "react-router-dom";
 
 function Dashboard() {
   const navigate = useNavigate();
-  const [loading, setLoading] = useState(false);
 
-  const farmerName = auth.currentUser?.displayName || "Farmer";
+  const [farmer, setFarmer] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [logoutLoading, setLogoutLoading] = useState(false);
+  const [error, setError] = useState("");
+
+  useEffect(() => {
+    const getFarmerDetails = async () => {
+      try {
+        const user = auth.currentUser;
+
+        if (!user) {
+          navigate("/login", { replace: true });
+          return;
+        }
+
+        const userDoc = await getDoc(doc(db, "users", user.uid));
+
+        if (userDoc.exists()) {
+          setFarmer(userDoc.data());
+        } else {
+          setError("Farmer profile could not be found.");
+        }
+      } catch (error) {
+        console.error("Profile error:", error);
+        setError("Unable to load your profile. Please try again.");
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    getFarmerDetails();
+  }, [navigate]);
 
   const handleLogout = async () => {
-    setLoading(true);
+    setLogoutLoading(true);
 
     try {
       await signOut(auth);
       navigate("/login", { replace: true });
     } catch (error) {
-      console.error("Logout error:", error.message);
-      setLoading(false);
+      console.error("Logout error:", error);
+      setError("Unable to log out. Please try again.");
+      setLogoutLoading(false);
     }
   };
+
+  if (loading) {
+    return (
+      <div className="flex min-h-screen items-center justify-center bg-[#F1F4F3]">
+        <p className="text-lg font-medium text-[#176B70]">
+          Loading your dashboard...
+        </p>
+      </div>
+    );
+  }
+
+  const farmerName =
+    farmer?.fullName || auth.currentUser?.displayName || "Farmer";
 
   return (
     <div className="min-h-screen bg-[#F1F4F3] md:flex">
@@ -32,42 +77,44 @@ function Dashboard() {
           MavunoHub
         </h1>
 
-        <nav className="space-y-4">
-          <a href="/dashboard" className="block rounded-lg bg-white/20 p-3">
+        <nav className="space-y-3">
+
+          <Link to="/dashboard" className="block rounded-lg bg-white/20 p-3">
             Dashboard
-          </a>
+          </Link>
 
-          <a href="/crops" className="block rounded-lg p-3 hover:bg-white/20">
+          <Link to="/crops" className="block rounded-lg p-3 hover:bg-white/20">
             Crop Library
-          </a>
+          </Link>
 
-          <a href="/my-farm" className="block rounded-lg p-3 hover:bg-white/20">
+          <Link to="/my-farm" className="block rounded-lg p-3 hover:bg-white/20">
             My Farm
-          </a>
+          </Link>
 
-          <a href="/weather" className="block rounded-lg p-3 hover:bg-white/20">
+          <Link to="/weather" className="block rounded-lg p-3 hover:bg-white/20">
             Weather
-          </a>
+          </Link>
 
-          <a href="/market-watch" className="block rounded-lg p-3 hover:bg-white/20">
+          <Link to="/market-watch" className="block rounded-lg p-3 hover:bg-white/20">
             Market Watch
-          </a>
+          </Link>
 
-          <a href="/budget" className="block rounded-lg p-3 hover:bg-white/20">
+          <Link to="/budget" className="block rounded-lg p-3 hover:bg-white/20">
             Farm Budget
-          </a>
+          </Link>
 
-          <a href="/profile" className="block rounded-lg p-3 hover:bg-white/20">
+          <Link to="/profile" className="block rounded-lg p-3 hover:bg-white/20">
             Profile
-          </a>
+          </Link>
+
         </nav>
 
         <button
           onClick={handleLogout}
-          disabled={loading}
-          className="mt-8 w-full rounded-lg bg-[#E87961] p-3 font-semibold hover:opacity-90"
+          disabled={logoutLoading}
+          className="mt-8 w-full rounded-lg bg-[#E87961] p-3 font-semibold hover:opacity-90 disabled:opacity-60"
         >
-          {loading ? "Logging out..." : "Logout"}
+          {logoutLoading ? "Logging out..." : "Logout"}
         </button>
 
       </aside>
@@ -75,17 +122,30 @@ function Dashboard() {
       {/* Main Content */}
       <main className="flex-1 p-6 md:p-10">
 
+        {/* Welcome Section */}
         <div className="mb-8">
-          <p className="text-gray-500">Farmer Dashboard</p>
+
+          <p className="text-gray-500">
+            Farmer Dashboard
+          </p>
 
           <h2 className="mt-2 text-3xl font-bold text-[#293638]">
             Welcome back, {farmerName}!
           </h2>
 
           <p className="mt-2 text-gray-600">
-            Here's an overview of your farming activities.
+            {farmer?.county
+              ? `Farming from ${farmer.county} County.`
+              : "Here's an overview of your farming activities."}
           </p>
+
         </div>
+
+        {error && (
+          <p className="mb-6 rounded-lg bg-red-100 p-4 text-red-700">
+            {error}
+          </p>
+        )}
 
         {/* Overview Cards */}
         <div className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
@@ -93,31 +153,44 @@ function Dashboard() {
           <div className="rounded-xl bg-white p-6 shadow-sm">
             <p className="text-gray-500">My Crops</p>
             <h3 className="mt-3 text-3xl font-bold text-[#176B70]">0</h3>
-            <p className="mt-2 text-sm text-gray-500">Crops being tracked</p>
+            <p className="mt-2 text-sm text-gray-500">
+              Crops being tracked
+            </p>
           </div>
 
           <div className="rounded-xl bg-white p-6 shadow-sm">
             <p className="text-gray-500">Farm Activities</p>
             <h3 className="mt-3 text-3xl font-bold text-[#176B70]">0</h3>
-            <p className="mt-2 text-sm text-gray-500">Activities recorded</p>
+            <p className="mt-2 text-sm text-gray-500">
+              Activities recorded
+            </p>
           </div>
 
           <div className="rounded-xl bg-white p-6 shadow-sm">
             <p className="text-gray-500">Farm Expenses</p>
-            <h3 className="mt-3 text-3xl font-bold text-[#176B70]">KSh 0</h3>
-            <p className="mt-2 text-sm text-gray-500">Recorded expenses</p>
+            <h3 className="mt-3 text-3xl font-bold text-[#176B70]">
+              KSh 0
+            </h3>
+            <p className="mt-2 text-sm text-gray-500">
+              Recorded expenses
+            </p>
           </div>
 
           <div className="rounded-xl bg-white p-6 shadow-sm">
             <p className="text-gray-500">Farm Income</p>
-            <h3 className="mt-3 text-3xl font-bold text-[#176B70]">KSh 0</h3>
-            <p className="mt-2 text-sm text-gray-500">Recorded income</p>
+            <h3 className="mt-3 text-3xl font-bold text-[#176B70]">
+              KSh 0
+            </h3>
+            <p className="mt-2 text-sm text-gray-500">
+              Recorded income
+            </p>
           </div>
 
         </div>
 
         {/* Quick Actions */}
         <section className="mt-10">
+
           <h3 className="mb-5 text-xl font-bold text-[#293638]">
             Quick Actions
           </h3>
@@ -128,6 +201,7 @@ function Dashboard() {
               <h4 className="font-semibold text-[#176B70]">
                 Explore Crops
               </h4>
+
               <p className="mt-2 text-sm text-gray-600">
                 Discover crops and learn how to grow them.
               </p>
@@ -137,6 +211,7 @@ function Dashboard() {
               <h4 className="font-semibold text-[#176B70]">
                 Manage My Farm
               </h4>
+
               <p className="mt-2 text-sm text-gray-600">
                 Keep track of the crops you are growing.
               </p>
@@ -146,16 +221,19 @@ function Dashboard() {
               <h4 className="font-semibold text-[#176B70]">
                 Check Market Prices
               </h4>
+
               <p className="mt-2 text-sm text-gray-600">
                 Stay informed about agricultural market prices.
               </p>
             </div>
 
           </div>
+
         </section>
 
         {/* Recent Activities */}
         <section className="mt-10 rounded-xl bg-white p-6 shadow-sm">
+
           <h3 className="text-xl font-bold text-[#293638]">
             Recent Farm Activities
           </h3>
@@ -163,6 +241,7 @@ function Dashboard() {
           <p className="mt-4 text-gray-500">
             No farm activities recorded yet. Start by adding your first crop.
           </p>
+
         </section>
 
       </main>
