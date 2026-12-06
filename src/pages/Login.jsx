@@ -19,7 +19,6 @@ function Login() {
 
     try {
       await signInWithEmailAndPassword(auth, email, password);
-
       navigate("/dashboard", { replace: true });
     } catch (error) {
       if (
@@ -37,31 +36,31 @@ function Login() {
   };
 
   return (
-    <div className="flex min-h-screen items-center justify-center bg-[#F1F4F3] px-4 py-8">
-      <div className="w-full max-w-md rounded-2xl bg-white p-8 shadow-lg">
+    <div className="flex min-h-screen items-center justify-center bg-[#F1F4F3] px-4 py-8 sm:px-6">
+      <div className="w-full max-w-md rounded-2xl bg-white p-5 shadow-lg sm:p-8">
 
-        <div className="mb-8 text-center">
-          <h1 className="text-3xl font-bold text-[#176B70]">
+        <div className="mb-7 text-center sm:mb-8">
+          <h1 className="text-2xl font-bold text-[#176B70] sm:text-3xl">
             MavunoHub
           </h1>
 
-          <p className="mt-2 text-[#293638]">
+          <p className="mt-2 text-sm text-[#293638] sm:text-base">
             Growing smarter, harvesting better.
           </p>
         </div>
 
-        <h2 className="mb-2 text-2xl font-semibold text-[#293638]">
+        <h2 className="mb-2 text-xl font-semibold text-[#293638] sm:text-2xl">
           Welcome Back
         </h2>
 
-        <p className="mb-6 text-gray-500">
+        <p className="mb-6 text-sm text-gray-500 sm:text-base">
           Log in to access your farming dashboard.
         </p>
 
         <form onSubmit={handleLogin}>
 
           <div className="mb-5">
-            <label className="mb-2 block font-medium text-[#293638]">
+            <label className="mb-2 block text-sm font-medium text-[#293638] sm:text-base">
               Email Address
             </label>
 
@@ -71,12 +70,12 @@ function Login() {
               onChange={(e) => setEmail(e.target.value)}
               placeholder="Enter your email"
               required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#176B70] focus:ring-1 focus:ring-[#176B70]"
+              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-[#176B70] focus:ring-1 focus:ring-[#176B70] sm:text-base"
             />
           </div>
 
           <div className="mb-5">
-            <label className="mb-2 block font-medium text-[#293638]">
+            <label className="mb-2 block text-sm font-medium text-[#293638] sm:text-base">
               Password
             </label>
 
@@ -86,7 +85,7 @@ function Login() {
               onChange={(e) => setPassword(e.target.value)}
               placeholder="Enter your password"
               required
-              className="w-full rounded-lg border border-gray-300 px-4 py-3 outline-none focus:border-[#176B70] focus:ring-1 focus:ring-[#176B70]"
+              className="w-full rounded-lg border border-gray-300 px-4 py-3 text-sm outline-none focus:border-[#176B70] focus:ring-1 focus:ring-[#176B70] sm:text-base"
             />
           </div>
 
@@ -99,7 +98,7 @@ function Login() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full rounded-lg bg-[#176B70] py-3 font-semibold text-white transition hover:bg-[#12565A] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full rounded-lg bg-[#176B70] py-3 text-sm font-semibold text-white transition hover:bg-[#12565A] disabled:cursor-not-allowed disabled:opacity-60 sm:text-base"
           >
             {loading ? "Logging in..." : "Login"}
           </button>
