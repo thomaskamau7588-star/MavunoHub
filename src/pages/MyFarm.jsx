@@ -1,5 +1,6 @@
 
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { auth, db } from "../firebase/config";
 import {
   addDoc,
@@ -53,7 +54,7 @@ function MyFarm() {
     e.preventDefault();
     setError("");
 
-    if (!cropName || !plantingDate || !farmSize) {
+    if (!cropName.trim() || !plantingDate || !farmSize) {
       setError("Please fill in all fields.");
       return;
     }
@@ -67,13 +68,16 @@ function MyFarm() {
       const cropsRef = collection(db, "users", user.uid, "myFarm");
 
       const cropData = {
-        cropName,
+        cropName: cropName.trim(),
         plantingDate,
         farmSize: Number(farmSize),
       };
 
       if (editingId) {
-        await updateDoc(doc(db, "users", user.uid, "myFarm", editingId), cropData);
+        await updateDoc(
+          doc(db, "users", user.uid, "myFarm", editingId),
+          cropData
+        );
         setEditingId(null);
       } else {
         await addDoc(cropsRef, cropData);
@@ -95,7 +99,10 @@ function MyFarm() {
   };
 
   const handleDelete = async (id) => {
-    const confirmed = window.confirm("Are you sure you want to delete this crop?");
+    const confirmed = window.confirm(
+      "Are you sure you want to delete this crop?"
+    );
+
     if (!confirmed) return;
 
     try {
@@ -152,7 +159,9 @@ function MyFarm() {
             </div>
 
             <div>
-              <label className="mb-2 block font-medium">Farm Size (acres)</label>
+              <label className="mb-2 block font-medium">
+                Farm Size (acres)
+              </label>
               <input
                 type="number"
                 min="0.01"
@@ -221,7 +230,14 @@ function MyFarm() {
                       <td className="p-4">{crop.plantingDate}</td>
                       <td className="p-4">{crop.farmSize} acres</td>
                       <td className="p-4">
-                        <div className="flex gap-3">
+                        <div className="flex flex-wrap gap-3">
+                          <Link
+                            to={`/my-farm/${crop.id}`}
+                            className="font-semibold text-[#176B70]"
+                          >
+                            View Details
+                          </Link>
+
                           <button
                             onClick={() => handleEdit(crop)}
                             className="font-semibold text-[#176B70]"

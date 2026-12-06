@@ -7,6 +7,7 @@ import Dashboard from "./pages/Dashboard.jsx";
 import CropLibrary from "./pages/CropLibrary.jsx";
 import CropDetails from "./pages/CropDetails.jsx";
 import MyFarm from "./pages/MyFarm.jsx";
+import FarmDetails from "./pages/FarmDetails.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
@@ -50,6 +51,15 @@ function App() {
         element={
           <ProtectedRoute>
             <MyFarm />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/my-farm/:farmId"
+        element={
+          <ProtectedRoute>
+            <FarmDetails />
           </ProtectedRoute>
         }
       />
