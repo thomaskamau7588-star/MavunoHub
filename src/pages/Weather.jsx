@@ -47,7 +47,6 @@ function Weather() {
     setError("");
 
     try {
-      // Find the location's geographical coordinates.
       const locationResponse = await fetch(
         `https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(searchLocation)}&count=1&language=en&format=json`
       );
@@ -64,7 +63,6 @@ function Weather() {
 
       const place = locationData.results[0];
 
-      // Get current weather and a five-day forecast.
       const weatherResponse = await fetch(
         `https://api.open-meteo.com/v1/forecast?latitude=${place.latitude}&longitude=${place.longitude}&current=temperature_2m,relative_humidity_2m,precipitation,weather_code,wind_speed_10m&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum&forecast_days=5&timezone=auto`
       );
@@ -95,21 +93,22 @@ function Weather() {
   const daily = weather?.daily;
 
   return (
-    <div className="min-h-screen bg-[#F1F4F3] px-6 py-10">
+    <div className="min-h-screen bg-[#F1F4F3] px-4 py-8 sm:px-6 sm:py-10">
       <div className="mx-auto max-w-6xl">
 
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-[#176B70]">
+        {/* Page Heading */}
+        <div className="mb-6 sm:mb-8">
+          <h1 className="text-2xl font-bold text-[#176B70] sm:text-3xl">
             Weather Updates
           </h1>
 
-          <p className="mt-2 text-[#293638]">
+          <p className="mt-2 text-sm text-[#293638] sm:text-base">
             Check weather conditions and plan your farming activities.
           </p>
         </div>
 
-        {/* Location search */}
-        <div className="mb-8 flex flex-col gap-3 sm:flex-row">
+        {/* Location Search */}
+        <div className="mb-6 flex flex-col gap-3 sm:mb-8 sm:flex-row">
           <input
             type="text"
             value={location}
@@ -118,20 +117,20 @@ function Weather() {
               if (e.key === "Enter") fetchWeather(location);
             }}
             placeholder="Enter a town or city..."
-            className="flex-1 rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-[#176B70]"
+            className="w-full flex-1 rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-[#176B70]"
           />
 
           <button
             onClick={() => fetchWeather(location)}
             disabled={loading}
-            className="rounded-lg bg-[#176B70] px-6 py-3 font-semibold text-white hover:bg-[#12575b] disabled:opacity-50"
+            className="w-full rounded-lg bg-[#176B70] px-6 py-3 font-semibold text-white hover:bg-[#12575b] disabled:opacity-50 sm:w-auto"
           >
             {loading ? "Searching..." : "Search Weather"}
           </button>
         </div>
 
         {error && (
-          <p className="mb-6 rounded-lg bg-red-100 p-4 text-red-700">
+          <p className="mb-6 rounded-lg bg-red-100 p-4 text-sm text-red-700">
             {error}
           </p>
         )}
@@ -144,66 +143,77 @@ function Weather() {
 
         {current && daily && !loading && (
           <>
-            {/* Current weather */}
-            <div className="rounded-xl bg-white p-8 shadow-sm">
-              <p className="font-semibold text-[#E87961]">
+            {/* Current Weather */}
+            <div className="rounded-xl bg-white p-5 shadow-sm sm:p-8">
+              <p className="text-sm font-semibold text-[#E87961]">
                 Current Weather
               </p>
 
-              <h2 className="mt-2 text-2xl font-bold text-[#293638]">
+              <h2 className="mt-2 text-xl font-bold text-[#293638] sm:text-2xl">
                 {locationName}
               </h2>
 
-              <div className="mt-6 flex flex-wrap items-center justify-between gap-6">
+              <div className="mt-6 grid grid-cols-1 gap-6 sm:grid-cols-2 sm:items-center">
+
                 <div>
-                  <p className="text-6xl font-bold text-[#176B70]">
+                  <p className="text-5xl font-bold text-[#176B70] sm:text-6xl">
                     {Math.round(current.temperature_2m)}°C
                   </p>
 
-                  <p className="mt-3 text-lg text-gray-600">
+                  <p className="mt-3 text-base text-gray-600 sm:text-lg">
                     {getWeatherDescription(current.weather_code)}
                   </p>
                 </div>
 
-                <div className="grid grid-cols-2 gap-5">
-                  <div>
-                    <p className="text-sm text-gray-500">Humidity</p>
-                    <p className="mt-1 text-xl font-semibold">
+                <div className="grid grid-cols-2 gap-4 sm:gap-5">
+
+                  <div className="rounded-lg bg-[#F1F4F3] p-3 sm:p-4">
+                    <p className="text-xs text-gray-500 sm:text-sm">
+                      Humidity
+                    </p>
+                    <p className="mt-1 text-lg font-semibold text-[#293638] sm:text-xl">
                       {current.relative_humidity_2m}%
                     </p>
                   </div>
 
-                  <div>
-                    <p className="text-sm text-gray-500">Rainfall</p>
-                    <p className="mt-1 text-xl font-semibold">
+                  <div className="rounded-lg bg-[#F1F4F3] p-3 sm:p-4">
+                    <p className="text-xs text-gray-500 sm:text-sm">
+                      Rainfall
+                    </p>
+                    <p className="mt-1 text-lg font-semibold text-[#293638] sm:text-xl">
                       {current.precipitation} mm
                     </p>
                   </div>
 
-                  <div>
-                    <p className="text-sm text-gray-500">Wind Speed</p>
-                    <p className="mt-1 text-xl font-semibold">
+                  <div className="rounded-lg bg-[#F1F4F3] p-3 sm:p-4">
+                    <p className="text-xs text-gray-500 sm:text-sm">
+                      Wind Speed
+                    </p>
+                    <p className="mt-1 text-lg font-semibold text-[#293638] sm:text-xl">
                       {current.wind_speed_10m} km/h
                     </p>
                   </div>
 
-                  <div>
-                    <p className="text-sm text-gray-500">Weather</p>
-                    <p className="mt-1 text-xl font-semibold">
+                  <div className="rounded-lg bg-[#F1F4F3] p-3 sm:p-4">
+                    <p className="text-xs text-gray-500 sm:text-sm">
+                      Weather
+                    </p>
+                    <p className="mt-1 text-sm font-semibold text-[#293638] sm:text-base">
                       {getWeatherDescription(current.weather_code)}
                     </p>
                   </div>
+
                 </div>
               </div>
             </div>
 
-            {/* Five-day forecast */}
-            <div className="mt-8">
-              <h2 className="mb-5 text-xl font-bold text-[#293638]">
+            {/* Five-Day Forecast */}
+            <div className="mt-7 sm:mt-8">
+              <h2 className="mb-5 text-lg font-bold text-[#293638] sm:text-xl">
                 Five-Day Forecast
               </h2>
 
-              <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
                 {daily.time.map((date, index) => (
                   <div
                     key={date}
@@ -224,7 +234,7 @@ function Weather() {
                       {getWeatherDescription(daily.weather_code[index])}
                     </p>
 
-                    <p className="font-semibold text-[#293638]">
+                    <p className="text-sm font-semibold text-[#293638] sm:text-base">
                       {Math.round(daily.temperature_2m_max[index])}°C /{" "}
                       {Math.round(daily.temperature_2m_min[index])}°C
                     </p>
@@ -237,20 +247,20 @@ function Weather() {
               </div>
             </div>
 
-            {/* Farming advice */}
-            <div className="mt-8 rounded-xl border-l-4 border-[#E87961] bg-white p-6 shadow-sm">
-              <h2 className="text-xl font-bold text-[#293638]">
+            {/* Farming Advice */}
+            <div className="mt-7 rounded-xl border-l-4 border-[#E87961] bg-white p-5 shadow-sm sm:mt-8 sm:p-6">
+              <h2 className="text-lg font-bold text-[#293638] sm:text-xl">
                 Farming Advice
               </h2>
 
-              <p className="mt-3 leading-7 text-gray-600">
+              <p className="mt-3 text-sm leading-7 text-gray-600 sm:text-base">
                 {getFarmingTip(
                   current.weather_code,
                   daily.precipitation_sum[0]
                 )}
               </p>
 
-              <p className="mt-3 text-xs text-gray-500">
+              <p className="mt-3 text-xs leading-5 text-gray-500">
                 General guidance based on forecast conditions. Always consider
                 your soil moisture and local farm conditions.
               </p>
