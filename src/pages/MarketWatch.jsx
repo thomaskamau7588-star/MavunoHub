@@ -29,24 +29,25 @@ function MarketWatch() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F1F4F3] p-6 md:p-10">
+    <div className="min-h-screen bg-[#F1F4F3] px-4 py-8 sm:px-6 sm:py-10">
       <div className="mx-auto max-w-6xl">
 
-        <div className="mb-8">
-          <p className="mb-2 text-sm font-semibold text-[#E87961]">
+        <div className="mb-6 sm:mb-8">
+          <p className="mb-2 text-xs font-semibold text-[#E87961] sm:text-sm">
             FARMER MARKET INFORMATION
           </p>
 
-          <h1 className="text-3xl font-bold text-[#176B70]">
+          <h1 className="text-2xl font-bold text-[#176B70] sm:text-3xl">
             Market Watch
           </h1>
 
-          <p className="mt-2 text-gray-600">
+          <p className="mt-2 text-sm text-gray-600 sm:text-base">
             Monitor crop prices and compare different market locations.
           </p>
         </div>
 
-        <div className="mb-6 grid gap-4 md:grid-cols-3">
+        {/* Market statistics */}
+        <div className="mb-6 grid grid-cols-1 gap-4 sm:grid-cols-3">
           <div className="rounded-xl bg-white p-5 shadow-sm">
             <p className="text-sm text-gray-500">Crops Listed</p>
             <h2 className="mt-2 text-2xl font-bold text-[#176B70]">
@@ -69,19 +70,20 @@ function MarketWatch() {
           </div>
         </div>
 
-        <div className="mb-6 flex flex-col gap-4 rounded-xl bg-white p-5 shadow-sm md:flex-row">
+        {/* Search and market filter */}
+        <div className="mb-6 flex flex-col gap-3 rounded-xl bg-white p-4 shadow-sm sm:flex-row sm:p-5">
           <input
             type="text"
             placeholder="Search for a crop..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 p-3 outline-none focus:border-[#176B70]"
+            className="w-full rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#176B70] sm:flex-1"
           />
 
           <select
             value={selectedMarket}
             onChange={(e) => setSelectedMarket(e.target.value)}
-            className="rounded-lg border border-gray-300 p-3 outline-none focus:border-[#176B70]"
+            className="w-full rounded-lg border border-gray-300 p-3 text-sm outline-none focus:border-[#176B70] sm:w-48"
           >
             <option>All Markets</option>
             <option>Nairobi</option>
@@ -90,19 +92,60 @@ function MarketWatch() {
           </select>
         </div>
 
+        {/* Crop prices */}
         <div className="overflow-hidden rounded-xl bg-white shadow-sm">
-          <div className="border-b p-5">
-            <h2 className="text-xl font-bold text-[#176B70]">
+          <div className="border-b p-4 sm:p-5">
+            <h2 className="text-lg font-bold text-[#176B70] sm:text-xl">
               Crop Prices
             </h2>
 
-            <p className="mt-1 text-sm text-gray-500">
+            <p className="mt-1 text-xs text-gray-500 sm:text-sm">
               Prices across selected Kenyan markets
             </p>
           </div>
 
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[650px] text-left">
+          {/* Mobile card layout */}
+          <div className="grid gap-3 p-4 sm:grid-cols-2 lg:hidden">
+            {filteredPrices.map((item) => (
+              <div
+                key={item.id}
+                className="rounded-lg border border-gray-200 p-4"
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <h3 className="font-bold text-gray-800">
+                    {item.crop}
+                  </h3>
+
+                  <span className="rounded-full bg-[#F1F4F3] px-3 py-1 text-xs text-gray-600">
+                    {item.market}
+                  </span>
+                </div>
+
+                <p className="mt-3 text-xl font-bold text-[#176B70]">
+                  KSh {item.price.toLocaleString("en-KE")}
+                </p>
+
+                <div className="mt-2 flex items-center justify-between gap-2 text-sm">
+                  <span className="text-gray-500">{item.unit}</span>
+
+                  <span
+                    className={`font-semibold ${
+                      item.change >= 0
+                        ? "text-green-600"
+                        : "text-red-600"
+                    }`}
+                  >
+                    {item.change >= 0 ? "↑" : "↓"}{" "}
+                    {Math.abs(item.change)}%
+                  </span>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Desktop table layout */}
+          <div className="hidden overflow-x-auto lg:block">
+            <table className="w-full text-left">
               <thead className="bg-gray-50 text-sm text-gray-600">
                 <tr>
                   <th className="p-4">Crop</th>
@@ -151,11 +194,15 @@ function MarketWatch() {
           </div>
 
           {filteredPrices.length === 0 && (
-            <p className="p-8 text-center text-gray-500">
+            <p className="p-8 text-center text-sm text-gray-500">
               No matching crop prices found.
             </p>
           )}
         </div>
+
+        <p className="mt-4 text-xs text-gray-500">
+          Note: These are sample market prices for demonstration purposes.
+        </p>
 
       </div>
     </div>
