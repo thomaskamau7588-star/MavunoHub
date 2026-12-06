@@ -85,30 +85,35 @@ function CropLibrary() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F1F4F3] px-6 py-10">
+    <div className="min-h-full bg-[#F1F4F3] px-4 py-6 sm:px-6 sm:py-8 md:px-10 md:py-10">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-8">
-          <h1 className="text-3xl font-bold text-[#176B70]">
+
+        {/* Page heading */}
+        <div className="mb-7">
+          <h1 className="text-2xl font-bold text-[#176B70] sm:text-3xl">
             Crop Library
           </h1>
-          <p className="mt-2 text-[#293638]">
+
+          <p className="mt-2 text-sm text-[#293638] sm:text-base">
             Explore crops and learn how to grow them successfully.
           </p>
         </div>
 
-        <div className="mb-8 flex flex-col gap-4 md:flex-row">
+        {/* Search and category filter */}
+        <div className="mb-8 grid grid-cols-1 gap-3 sm:grid-cols-2">
+
           <input
             type="text"
             placeholder="Search for a crop..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-[#176B70]"
+            className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#176B70] sm:text-base"
           />
 
           <select
             value={category}
             onChange={(e) => setCategory(e.target.value)}
-            className="rounded-lg border border-gray-300 bg-white px-4 py-3"
+            className="w-full min-w-0 rounded-lg border border-gray-300 bg-white px-4 py-3 text-sm outline-none focus:border-[#176B70] sm:text-base"
           >
             <option value="All">All Categories</option>
             <option value="Cereals">Cereals</option>
@@ -116,50 +121,69 @@ function CropLibrary() {
             <option value="Vegetables">Vegetables</option>
             <option value="Tubers">Tubers</option>
           </select>
+
         </div>
 
-        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+        {/* Results count */}
+        <p className="mb-5 text-sm text-gray-600">
+          Showing {filteredCrops.length} crops
+        </p>
+
+        {/* Crop cards */}
+        <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+
           {filteredCrops.map((crop) => (
             <div
               key={crop.id}
-              className="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm"
+              className="flex min-w-0 flex-col overflow-hidden rounded-xl bg-white shadow-sm transition hover:shadow-md"
             >
               <img
                 src={crop.image}
                 alt={crop.name}
-                className="h-48 w-full object-cover"
+                className="h-48 w-full object-cover sm:h-52"
                 loading="lazy"
               />
 
-              <div className="flex flex-1 flex-col p-6">
+              <div className="flex flex-1 flex-col p-5 sm:p-6">
+
                 <span className="mb-2 text-sm font-semibold text-[#E87961]">
                   {crop.category}
                 </span>
 
-                <h2 className="text-xl font-bold text-[#293638]">
+                <h2 className="text-lg font-bold text-[#293638] sm:text-xl">
                   {crop.name}
                 </h2>
 
-                <p className="mt-2 text-sm text-gray-600">
+                <p className="mt-2 flex-1 text-sm text-gray-600">
                   {crop.description}
                 </p>
 
                 <Link
                   to={`/crops/${crop.slug}`}
-                  className="mt-5 block w-full rounded-lg bg-[#176B70] px-4 py-3 text-center font-semibold text-white hover:bg-[#12575b]"
+                  className="mt-5 block w-full rounded-lg bg-[#176B70] px-4 py-3 text-center text-sm font-semibold text-white transition hover:bg-[#12575b] sm:text-base"
                 >
                   View Details
                 </Link>
+
               </div>
             </div>
           ))}
+
         </div>
 
+        {/* No results message */}
         {filteredCrops.length === 0 && (
-          <p className="py-10 text-center text-gray-600">
-            No crops found.
-          </p>
+          <div className="rounded-xl bg-white px-4 py-10 text-center shadow-sm">
+            <p className="font-semibold text-[#293638]">
+              No crops found.
+            </p>
+
+            <p className="mt-2 text-sm text-gray-500">
+              Try another crop name or category.
+            </p>
+          </div>
         )}
+
       </div>
     </div>
   );
