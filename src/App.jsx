@@ -6,6 +6,7 @@ import Signup from "./pages/Signup.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
 import CropLibrary from "./pages/CropLibrary.jsx";
 import CropDetails from "./pages/CropDetails.jsx";
+import MyFarm from "./pages/MyFarm.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
@@ -15,7 +16,6 @@ function App() {
       <Route path="/" element={<Navigate to="/login" replace />} />
 
       <Route path="/login" element={<Login />} />
-
       <Route path="/signup" element={<Signup />} />
 
       <Route
@@ -44,6 +44,17 @@ function App() {
           </ProtectedRoute>
         }
       />
+
+      <Route
+        path="/my-farm"
+        element={
+          <ProtectedRoute>
+            <MyFarm />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route path="*" element={<Navigate to="/dashboard" replace />} />
     </Routes>
   );
 }
