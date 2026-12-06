@@ -121,24 +121,29 @@ function MyFarm() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F1F4F3] px-6 py-10">
+    <div className="min-h-screen bg-[#F1F4F3] px-4 py-8 sm:px-6 sm:py-10">
       <div className="mx-auto max-w-6xl">
-        <h1 className="text-3xl font-bold text-[#176B70]">
+
+        <h1 className="text-2xl font-bold text-[#176B70] sm:text-3xl">
           My Farm
         </h1>
 
-        <p className="mt-2 text-[#293638]">
+        <p className="mt-2 text-sm text-[#293638] sm:text-base">
           Keep track of the crops growing on your farm.
         </p>
 
-        <div className="mt-8 rounded-xl bg-white p-6 shadow-sm">
-          <h2 className="mb-5 text-xl font-bold text-[#293638]">
+        {/* Add or Edit Crop Form */}
+        <div className="mt-6 rounded-xl bg-white p-4 shadow-sm sm:mt-8 sm:p-6">
+          <h2 className="mb-5 text-lg font-bold text-[#293638] sm:text-xl">
             {editingId ? "Edit Crop" : "Add a Crop"}
           </h2>
 
-          <form onSubmit={handleSubmit} className="grid gap-4 md:grid-cols-3">
+          <form onSubmit={handleSubmit} className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+
             <div>
-              <label className="mb-2 block font-medium">Crop Name</label>
+              <label className="mb-2 block text-sm font-medium">
+                Crop Name
+              </label>
               <input
                 type="text"
                 value={cropName}
@@ -149,7 +154,9 @@ function MyFarm() {
             </div>
 
             <div>
-              <label className="mb-2 block font-medium">Planting Date</label>
+              <label className="mb-2 block text-sm font-medium">
+                Planting Date
+              </label>
               <input
                 type="date"
                 value={plantingDate}
@@ -159,7 +166,7 @@ function MyFarm() {
             </div>
 
             <div>
-              <label className="mb-2 block font-medium">
+              <label className="mb-2 block text-sm font-medium">
                 Farm Size (acres)
               </label>
               <input
@@ -173,10 +180,10 @@ function MyFarm() {
               />
             </div>
 
-            <div className="flex flex-wrap gap-3 md:col-span-3">
+            <div className="flex flex-wrap gap-3 sm:col-span-2 lg:col-span-3">
               <button
                 type="submit"
-                className="rounded-lg bg-[#176B70] px-6 py-3 font-semibold text-white hover:bg-[#12575b]"
+                className="rounded-lg bg-[#176B70] px-5 py-3 text-sm font-semibold text-white hover:bg-[#12575b] sm:px-6"
               >
                 {editingId ? "Update Crop" : "Add Crop"}
               </button>
@@ -185,7 +192,7 @@ function MyFarm() {
                 <button
                   type="button"
                   onClick={cancelEdit}
-                  className="rounded-lg bg-gray-200 px-6 py-3 font-semibold text-[#293638]"
+                  className="rounded-lg bg-gray-200 px-5 py-3 text-sm font-semibold text-[#293638] sm:px-6"
                 >
                   Cancel
                 </button>
@@ -198,71 +205,124 @@ function MyFarm() {
           )}
         </div>
 
+        {/* Planted Crops */}
         <div className="mt-8">
-          <h2 className="mb-5 text-xl font-bold text-[#293638]">
+          <h2 className="mb-5 text-lg font-bold text-[#293638] sm:text-xl">
             My Planted Crops
           </h2>
 
           {loading ? (
             <p>Loading your farm records...</p>
           ) : crops.length === 0 ? (
-            <div className="rounded-xl bg-white p-8 text-center shadow-sm">
+            <div className="rounded-xl bg-white p-6 text-center shadow-sm sm:p-8">
               <p className="text-gray-600">
                 You haven't added any crops yet.
               </p>
             </div>
           ) : (
-            <div className="overflow-x-auto rounded-xl bg-white shadow-sm">
-              <table className="w-full text-left">
-                <thead className="bg-[#176B70] text-white">
-                  <tr>
-                    <th className="p-4">Crop</th>
-                    <th className="p-4">Planting Date</th>
-                    <th className="p-4">Farm Size</th>
-                    <th className="p-4">Actions</th>
-                  </tr>
-                </thead>
+            <>
+              {/* Mobile Crop Cards */}
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:hidden">
+                {crops.map((crop) => (
+                  <div
+                    key={crop.id}
+                    className="rounded-xl bg-white p-4 shadow-sm"
+                  >
+                    <h3 className="text-lg font-bold text-[#176B70]">
+                      {crop.cropName}
+                    </h3>
 
-                <tbody>
-                  {crops.map((crop) => (
-                    <tr key={crop.id} className="border-b">
-                      <td className="p-4 font-medium">{crop.cropName}</td>
-                      <td className="p-4">{crop.plantingDate}</td>
-                      <td className="p-4">{crop.farmSize} acres</td>
-                      <td className="p-4">
-                        <div className="flex flex-wrap gap-3">
-                          <Link
-                            to={`/my-farm/${crop.id}`}
-                            className="font-semibold text-[#176B70]"
-                          >
-                            View Details
-                          </Link>
+                    <p className="mt-3 text-sm text-gray-600">
+                      Planting Date: {crop.plantingDate}
+                    </p>
 
-                          <button
-                            onClick={() => handleEdit(crop)}
-                            className="font-semibold text-[#176B70]"
-                          >
-                            Edit
-                          </button>
+                    <p className="mt-2 text-sm text-gray-600">
+                      Farm Size: {crop.farmSize} acres
+                    </p>
 
-                          <button
-                            onClick={() => handleDelete(crop.id)}
-                            className="font-semibold text-red-600"
-                          >
-                            Delete
-                          </button>
-                        </div>
-                      </td>
+                    <div className="mt-4 flex flex-wrap gap-4 border-t pt-4 text-sm">
+                      <Link
+                        to={`/my-farm/${crop.id}`}
+                        className="font-semibold text-[#176B70]"
+                      >
+                        View Details
+                      </Link>
+
+                      <button
+                        onClick={() => handleEdit(crop)}
+                        className="font-semibold text-[#176B70]"
+                      >
+                        Edit
+                      </button>
+
+                      <button
+                        onClick={() => handleDelete(crop.id)}
+                        className="font-semibold text-red-600"
+                      >
+                        Delete
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+
+              {/* Desktop Crop Table */}
+              <div className="hidden overflow-x-auto rounded-xl bg-white shadow-sm lg:block">
+                <table className="w-full text-left">
+                  <thead className="bg-[#176B70] text-white">
+                    <tr>
+                      <th className="p-4">Crop</th>
+                      <th className="p-4">Planting Date</th>
+                      <th className="p-4">Farm Size</th>
+                      <th className="p-4">Actions</th>
                     </tr>
-                  ))}
-                </tbody>
-              </table>
-            </div>
+                  </thead>
+
+                  <tbody>
+                    {crops.map((crop) => (
+                      <tr key={crop.id} className="border-b">
+                        <td className="p-4 font-medium">
+                          {crop.cropName}
+                        </td>
+                        <td className="p-4">{crop.plantingDate}</td>
+                        <td className="p-4">{crop.farmSize} acres</td>
+                        <td className="p-4">
+                          <div className="flex flex-wrap gap-3">
+                            <Link
+                              to={`/my-farm/${crop.id}`}
+                              className="font-semibold text-[#176B70]"
+                            >
+                              View Details
+                            </Link>
+
+                            <button
+                              onClick={() => handleEdit(crop)}
+                              className="font-semibold text-[#176B70]"
+                            >
+                              Edit
+                            </button>
+
+                            <button
+                              onClick={() => handleDelete(crop.id)}
+                              className="font-semibold text-red-600"
+                            >
+                              Delete
+                            </button>
+                          </div>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </>
           )}
         </div>
+
       </div>
     </div>
   );
 }
 
 export default MyFarm;
+
