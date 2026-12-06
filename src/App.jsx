@@ -1,6 +1,7 @@
 
 import { Routes, Route, Navigate } from "react-router-dom";
 
+import Landing from "./pages/Landing.jsx";
 import Login from "./pages/Login.jsx";
 import Signup from "./pages/Signup.jsx";
 import Dashboard from "./pages/Dashboard.jsx";
@@ -16,47 +17,75 @@ import ProtectedRoute from "./components/ProtectedRoute.jsx";
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Navigate to="/login" replace />} />
+      <Route path="/" element={<Landing />} />
 
       <Route path="/login" element={<Login />} />
       <Route path="/signup" element={<Signup />} />
 
       <Route
         path="/dashboard"
-        element={<ProtectedRoute><Dashboard /></ProtectedRoute>}
+        element={
+          <ProtectedRoute>
+            <Dashboard />
+          </ProtectedRoute>
+        }
       />
 
       <Route
         path="/crops"
-        element={<ProtectedRoute><CropLibrary /></ProtectedRoute>}
+        element={
+          <ProtectedRoute>
+            <CropLibrary />
+          </ProtectedRoute>
+        }
       />
 
       <Route
         path="/crops/:cropName"
-        element={<ProtectedRoute><CropDetails /></ProtectedRoute>}
+        element={
+          <ProtectedRoute>
+            <CropDetails />
+          </ProtectedRoute>
+        }
       />
 
       <Route
         path="/my-farm"
-        element={<ProtectedRoute><MyFarm /></ProtectedRoute>}
+        element={
+          <ProtectedRoute>
+            <MyFarm />
+          </ProtectedRoute>
+        }
       />
 
       <Route
         path="/my-farm/:farmId"
-        element={<ProtectedRoute><FarmDetails /></ProtectedRoute>}
+        element={
+          <ProtectedRoute>
+            <FarmDetails />
+          </ProtectedRoute>
+        }
       />
 
       <Route
         path="/weather"
-        element={<ProtectedRoute><Weather /></ProtectedRoute>}
+        element={
+          <ProtectedRoute>
+            <Weather />
+          </ProtectedRoute>
+        }
       />
 
       <Route
         path="/market-watch"
-        element={<ProtectedRoute><MarketWatch /></ProtectedRoute>}
+        element={
+          <ProtectedRoute>
+            <MarketWatch />
+          </ProtectedRoute>
+        }
       />
 
-      <Route path="*" element={<Navigate to="/dashboard" />} />
+      <Route path="*" element={<Navigate to="/" replace />} />
     </Routes>
   );
 }

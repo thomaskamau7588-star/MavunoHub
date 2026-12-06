@@ -1,10 +1,16 @@
 
 import { useState } from "react";
-import { createUserWithEmailAndPassword, updateProfile } from "firebase/auth";
+import {
+  createUserWithEmailAndPassword,
+  updateProfile,
+} from "firebase/auth";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
+import { Link, useNavigate } from "react-router-dom";
 import { auth, db } from "../firebase/config";
 
 function Signup() {
+  const navigate = useNavigate();
+
   const [formData, setFormData] = useState({
     fullName: "",
     email: "",
@@ -14,10 +20,8 @@ function Signup() {
   });
 
   const [error, setError] = useState("");
-  const [success, setSuccess] = useState("");
   const [loading, setLoading] = useState(false);
 
-  // Update form values when the farmer types
   function handleChange(e) {
     setFormData({
       ...formData,
@@ -25,12 +29,10 @@ function Signup() {
     });
   }
 
-  // Register a new farmer
   async function handleSubmit(e) {
     e.preventDefault();
 
     setError("");
-    setSuccess("");
 
     if (Object.values(formData).some((value) => !value.trim())) {
       setError("Please fill in all fields.");
@@ -50,7 +52,6 @@ function Signup() {
     try {
       setLoading(true);
 
-      // Create the Firebase account
       const userCredential = await createUserWithEmailAndPassword(
         auth,
         formData.email,
@@ -59,12 +60,10 @@ function Signup() {
 
       const user = userCredential.user;
 
-      // Save the farmer's name to their Firebase profile
       await updateProfile(user, {
         displayName: formData.fullName,
       });
 
-      // Save additional farmer information in Firestore
       await setDoc(doc(db, "users", user.uid), {
         fullName: formData.fullName,
         email: formData.email,
@@ -72,17 +71,15 @@ function Signup() {
         createdAt: serverTimestamp(),
       });
 
-      setSuccess("Account created successfully!");
+      // Take the new farmer to the dashboard
+      navigate("/dashboard", { replace: true });
 
-      setFormData({
-        fullName: "",
-        email: "",
-        county: "",
-        password: "",
-        confirmPassword: "",
-      });
     } catch (err) {
-      setError(err.message);
+      if (err.code === "auth/email-already-in-use") {
+        setError("This email is already registered.");
+      } else {
+        setError("Account creation failed. Please try again.");
+      }
     } finally {
       setLoading(false);
     }
@@ -91,6 +88,7 @@ function Signup() {
   return (
     <div className="min-h-screen flex items-center justify-center bg-[#F1F4F3] p-6">
       <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-md">
+
         <h1 className="text-3xl font-bold text-[#176B70] text-center">
           Create Account
         </h1>
@@ -100,6 +98,7 @@ function Signup() {
         </p>
 
         <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+
           <div>
             <label className="block mb-2">Full Name</label>
             <input
@@ -108,6 +107,7 @@ function Signup() {
               value={formData.fullName}
               onChange={handleChange}
               placeholder="Enter your full name"
+              required
               className="w-full border p-3 rounded-lg outline-none focus:border-[#176B70]"
             />
           </div>
@@ -120,6 +120,7 @@ function Signup() {
               value={formData.email}
               onChange={handleChange}
               placeholder="Enter your email"
+              required
               className="w-full border p-3 rounded-lg outline-none focus:border-[#176B70]"
             />
           </div>
@@ -130,6 +131,7 @@ function Signup() {
               name="county"
               value={formData.county}
               onChange={handleChange}
+              required
               className="w-full border p-3 rounded-lg outline-none focus:border-[#176B70]"
             >
               <option value="">Select your county</option>
@@ -160,6 +162,7 @@ function Signup() {
               value={formData.password}
               onChange={handleChange}
               placeholder="Create a password"
+              required
               className="w-full border p-3 rounded-lg outline-none focus:border-[#176B70]"
             />
           </div>
@@ -172,16 +175,13 @@ function Signup() {
               value={formData.confirmPassword}
               onChange={handleChange}
               placeholder="Confirm your password"
+              required
               className="w-full border p-3 rounded-lg outline-none focus:border-[#176B70]"
             />
           </div>
 
           {error && (
             <p className="text-red-600 text-sm">{error}</p>
-          )}
-
-          {success && (
-            <p className="text-green-700 text-sm">{success}</p>
           )}
 
           <button
@@ -191,14 +191,16 @@ function Signup() {
           >
             {loading ? "Creating Account..." : "Create Account"}
           </button>
+
         </form>
 
         <p className="text-center mt-6 text-sm">
           Already have an account?{" "}
-          <a href="/login" className="text-[#E87961] font-semibold">
+          <Link to="/login" className="text-[#E87961] font-semibold">
             Login
-          </a>
+          </Link>
         </p>
+
       </div>
     </div>
   );
