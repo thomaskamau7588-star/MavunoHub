@@ -22,25 +22,30 @@ function Signup() {
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
 
-  function handleChange(e) {
+  const handleChange = (e) => {
     setFormData({
       ...formData,
       [e.target.name]: e.target.value,
     });
-  }
+  };
 
-  async function handleSubmit(e) {
+  const handleSubmit = async (e) => {
     e.preventDefault();
-
     setError("");
 
-    if (Object.values(formData).some((value) => !value.trim())) {
+    if (
+      !formData.fullName ||
+      !formData.email ||
+      !formData.county ||
+      !formData.password ||
+      !formData.confirmPassword
+    ) {
       setError("Please fill in all fields.");
       return;
     }
 
     if (formData.password.length < 6) {
-      setError("Password must have at least 6 characters.");
+      setError("Password must be at least 6 characters.");
       return;
     }
 
@@ -49,9 +54,9 @@ function Signup() {
       return;
     }
 
-    try {
-      setLoading(true);
+    setLoading(true);
 
+    try {
       const userCredential = await createUserWithEmailAndPassword(
         auth,
         formData.email,
@@ -71,132 +76,154 @@ function Signup() {
         createdAt: serverTimestamp(),
       });
 
-      // Take the new farmer to the dashboard
       navigate("/dashboard", { replace: true });
-
     } catch (err) {
+      console.error("Signup error:", err);
+
       if (err.code === "auth/email-already-in-use") {
         setError("This email is already registered.");
+      } else if (err.code === "auth/invalid-email") {
+        setError("Please enter a valid email address.");
       } else {
-        setError("Account creation failed. Please try again.");
+        setError("Registration failed. Please try again.");
       }
     } finally {
       setLoading(false);
     }
-  }
+  };
 
   return (
-    <div className="min-h-screen flex items-center justify-center bg-[#F1F4F3] p-6">
-      <div className="w-full max-w-md bg-white p-8 rounded-xl shadow-md">
+    <div className="min-h-screen bg-[#F1F4F3] flex items-center justify-center px-4 py-10">
 
-        <h1 className="text-3xl font-bold text-[#176B70] text-center">
+      <div className="bg-white w-full max-w-md p-8 rounded-xl shadow-md">
+
+        {/* MavunoHub Branding */}
+        <div className="text-center mb-6">
+          <h1 className="text-4xl font-bold text-[#176B70]">
+            MavunoHub
+          </h1>
+
+          <p className="text-sm text-[#293638] mt-2">
+            Growing smarter, harvesting better.
+          </p>
+        </div>
+
+        {/* Signup Heading */}
+        <h2 className="text-2xl font-bold text-center text-[#293638] mb-2">
           Create Account
-        </h1>
+        </h2>
 
-        <p className="text-center text-[#293638] mt-2">
+        <p className="text-center text-gray-500 mb-6">
           Join MavunoHub and grow smarter.
         </p>
 
-        <form onSubmit={handleSubmit} className="mt-8 space-y-4">
+        {/* Error Message */}
+        {error && (
+          <p className="bg-red-100 text-red-700 p-3 rounded-md mb-4 text-sm">
+            {error}
+          </p>
+        )}
+
+        {/* Signup Form */}
+        <form onSubmit={handleSubmit} className="space-y-4">
 
           <div>
-            <label className="block mb-2">Full Name</label>
+            <label className="block text-sm font-medium mb-1">
+              Full Name
+            </label>
+
             <input
               type="text"
               name="fullName"
               value={formData.fullName}
               onChange={handleChange}
               placeholder="Enter your full name"
+              className="w-full border border-gray-300 rounded-md p-3 outline-none focus:border-[#176B70]"
               required
-              className="w-full border p-3 rounded-lg outline-none focus:border-[#176B70]"
             />
           </div>
 
           <div>
-            <label className="block mb-2">Email Address</label>
+            <label className="block text-sm font-medium mb-1">
+              Email Address
+            </label>
+
             <input
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
               placeholder="Enter your email"
+              className="w-full border border-gray-300 rounded-md p-3 outline-none focus:border-[#176B70]"
               required
-              className="w-full border p-3 rounded-lg outline-none focus:border-[#176B70]"
             />
           </div>
 
           <div>
-            <label className="block mb-2">County</label>
-            <select
+            <label className="block text-sm font-medium mb-1">
+              County
+            </label>
+
+            <input
+              type="text"
               name="county"
               value={formData.county}
               onChange={handleChange}
+              placeholder="Enter your county"
+              className="w-full border border-gray-300 rounded-md p-3 outline-none focus:border-[#176B70]"
               required
-              className="w-full border p-3 rounded-lg outline-none focus:border-[#176B70]"
-            >
-              <option value="">Select your county</option>
-              {[
-                "Baringo", "Bomet", "Bungoma", "Busia", "Elgeyo-Marakwet",
-                "Embu", "Garissa", "Homa Bay", "Isiolo", "Kajiado",
-                "Kakamega", "Kericho", "Kiambu", "Kilifi", "Kirinyaga",
-                "Kisii", "Kisumu", "Kitui", "Kwale", "Laikipia",
-                "Lamu", "Machakos", "Makueni", "Mandera", "Marsabit",
-                "Meru", "Migori", "Mombasa", "Murang'a", "Nairobi",
-                "Nakuru", "Nandi", "Narok", "Nyamira", "Nyandarua",
-                "Nyeri", "Samburu", "Siaya", "Taita-Taveta", "Tana River",
-                "Tharaka-Nithi", "Trans Nzoia", "Turkana", "Uasin Gishu",
-                "Vihiga", "Wajir", "West Pokot",
-              ].map((county) => (
-                <option key={county} value={county}>
-                  {county}
-                </option>
-              ))}
-            </select>
+            />
           </div>
 
           <div>
-            <label className="block mb-2">Password</label>
+            <label className="block text-sm font-medium mb-1">
+              Password
+            </label>
+
             <input
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
               placeholder="Create a password"
+              className="w-full border border-gray-300 rounded-md p-3 outline-none focus:border-[#176B70]"
               required
-              className="w-full border p-3 rounded-lg outline-none focus:border-[#176B70]"
             />
           </div>
 
           <div>
-            <label className="block mb-2">Confirm Password</label>
+            <label className="block text-sm font-medium mb-1">
+              Confirm Password
+            </label>
+
             <input
               type="password"
               name="confirmPassword"
               value={formData.confirmPassword}
               onChange={handleChange}
               placeholder="Confirm your password"
+              className="w-full border border-gray-300 rounded-md p-3 outline-none focus:border-[#176B70]"
               required
-              className="w-full border p-3 rounded-lg outline-none focus:border-[#176B70]"
             />
           </div>
-
-          {error && (
-            <p className="text-red-600 text-sm">{error}</p>
-          )}
 
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#176B70] text-white p-3 rounded-lg hover:bg-[#12565A] disabled:opacity-50"
+            className="w-full bg-[#176B70] text-white py-3 rounded-md font-semibold hover:bg-[#12565A] transition disabled:opacity-60"
           >
-            {loading ? "Creating Account..." : "Create Account"}
+            {loading ? "Creating Account..." : "Sign Up"}
           </button>
 
         </form>
 
-        <p className="text-center mt-6 text-sm">
+        {/* Login Link */}
+        <p className="text-center text-sm text-gray-600 mt-6">
           Already have an account?{" "}
-          <Link to="/login" className="text-[#E87961] font-semibold">
+          <Link
+            to="/login"
+            className="text-[#176B70] font-semibold hover:underline"
+          >
             Login
           </Link>
         </p>
