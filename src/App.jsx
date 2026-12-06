@@ -9,6 +9,7 @@ import CropDetails from "./pages/CropDetails.jsx";
 import MyFarm from "./pages/MyFarm.jsx";
 import FarmDetails from "./pages/FarmDetails.jsx";
 import Weather from "./pages/Weather.jsx";
+import MarketWatch from "./pages/MarketWatch.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
@@ -22,59 +23,40 @@ function App() {
 
       <Route
         path="/dashboard"
-        element={
-          <ProtectedRoute>
-            <Dashboard />
-          </ProtectedRoute>
-        }
+        element={<ProtectedRoute><Dashboard /></ProtectedRoute>}
       />
 
       <Route
         path="/crops"
-        element={
-          <ProtectedRoute>
-            <CropLibrary />
-          </ProtectedRoute>
-        }
+        element={<ProtectedRoute><CropLibrary /></ProtectedRoute>}
       />
 
       <Route
         path="/crops/:cropName"
-        element={
-          <ProtectedRoute>
-            <CropDetails />
-          </ProtectedRoute>
-        }
+        element={<ProtectedRoute><CropDetails /></ProtectedRoute>}
       />
 
       <Route
         path="/my-farm"
-        element={
-          <ProtectedRoute>
-            <MyFarm />
-          </ProtectedRoute>
-        }
+        element={<ProtectedRoute><MyFarm /></ProtectedRoute>}
       />
 
       <Route
         path="/my-farm/:farmId"
-        element={
-          <ProtectedRoute>
-            <FarmDetails />
-          </ProtectedRoute>
-        }
+        element={<ProtectedRoute><FarmDetails /></ProtectedRoute>}
       />
 
       <Route
         path="/weather"
-        element={
-          <ProtectedRoute>
-            <Weather />
-          </ProtectedRoute>
-        }
+        element={<ProtectedRoute><Weather /></ProtectedRoute>}
       />
 
-      <Route path="*" element={<Navigate to="/dashboard" replace />} />
+      <Route
+        path="/market-watch"
+        element={<ProtectedRoute><MarketWatch /></ProtectedRoute>}
+      />
+
+      <Route path="*" element={<Navigate to="/dashboard" />} />
     </Routes>
   );
 }
