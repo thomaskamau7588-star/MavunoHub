@@ -8,6 +8,7 @@ import CropLibrary from "./pages/CropLibrary.jsx";
 import CropDetails from "./pages/CropDetails.jsx";
 import MyFarm from "./pages/MyFarm.jsx";
 import FarmDetails from "./pages/FarmDetails.jsx";
+import Weather from "./pages/Weather.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
@@ -60,6 +61,15 @@ function App() {
         element={
           <ProtectedRoute>
             <FarmDetails />
+          </ProtectedRoute>
+        }
+      />
+
+      <Route
+        path="/weather"
+        element={
+          <ProtectedRoute>
+            <Weather />
           </ProtectedRoute>
         }
       />
