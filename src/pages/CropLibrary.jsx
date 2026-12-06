@@ -1,77 +1,70 @@
 
 import { useState } from "react";
+import { Link } from "react-router-dom";
 
 const crops = [
   {
     id: 1,
     name: "Maize",
+    slug: "maize",
     category: "Cereals",
-    description: "A major food crop grown for flour and animal feed.",
-    season: "Rainy season",
-    duration: "3–5 months",
+    description: "A major staple crop grown across Kenya.",
     image: "/images/crops/maize.jpg",
   },
   {
     id: 2,
     name: "Beans",
+    slug: "beans",
     category: "Legumes",
-    description: "A nutritious crop rich in protein and fibre.",
-    season: "Rainy season",
-    duration: "2–3 months",
+    description: "An important source of protein for households.",
     image: "/images/crops/beans.jpg",
   },
   {
     id: 3,
     name: "Tomatoes",
+    slug: "tomatoes",
     category: "Vegetables",
-    description: "A popular vegetable used in many Kenyan meals.",
-    season: "All year with irrigation",
-    duration: "3–4 months",
+    description: "A popular vegetable crop with good market demand.",
     image: "/images/crops/tomatoes.jpg",
   },
   {
     id: 4,
     name: "Spinach",
+    slug: "spinach",
     category: "Vegetables",
-    description: "A leafy vegetable rich in vitamins and minerals.",
-    season: "All year with water",
-    duration: "1–2 months",
+    description: "A nutritious leafy vegetable.",
     image: "/images/crops/spinanch.jpg",
   },
   {
     id: 5,
     name: "Potatoes",
+    slug: "potatoes",
     category: "Tubers",
-    description: "An important food crop grown in many Kenyan counties.",
-    season: "Rainy season",
-    duration: "3–4 months",
+    description: "A widely grown food crop in Kenya.",
     image: "/images/crops/potatoes.jpg",
   },
   {
     id: 6,
     name: "Sukuma Wiki",
+    slug: "sukuma-wiki",
     category: "Vegetables",
-    description: "A popular leafy vegetable with regular market demand.",
-    season: "All year with water",
-    duration: "2–3 months",
+    description: "A popular leafy vegetable in Kenyan homes.",
     image: "/images/crops/sukuma-wiki.jpg",
   },
   {
     id: 7,
     name: "Groundnuts",
+    slug: "groundnuts",
     category: "Legumes",
-    description: "A legume grown for its edible and oil-rich seeds.",
-    season: "Rainy season",
-    duration: "3–5 months",
+    description: "A valuable crop used for food and oil.",
     image: "/images/crops/groundnuts.jpg",
   },
   {
     id: 8,
     name: "Rice",
+    slug: "rice",
     category: "Cereals",
-    description: "A cereal crop grown in suitable irrigated areas.",
-    season: "Depends on water supply",
-    duration: "3–6 months",
+    description: "An important cereal crop.",
     image: "/images/crops/rice.jpg",
   },
 ];
@@ -79,14 +72,6 @@ const crops = [
 function CropLibrary() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("All");
-
-  const categories = [
-    "All",
-    "Cereals",
-    "Legumes",
-    "Vegetables",
-    "Tubers",
-  ];
 
   const filteredCrops = crops.filter((crop) => {
     const matchesSearch = crop.name
@@ -100,114 +85,82 @@ function CropLibrary() {
   });
 
   return (
-    <div className="min-h-screen bg-[#F1F4F3]">
-      <header className="bg-[#176B70] px-6 py-5 text-white">
-        <h1 className="text-2xl font-bold">MavunoHub</h1>
-        <p className="mt-1 text-sm text-white/80">
-          Growing smarter, harvesting better.
-        </p>
-      </header>
-
-      <main className="mx-auto max-w-7xl p-6 md:p-10">
-        <section className="mb-8">
-          <p className="font-medium text-[#E87961]">
-            EXPLORE AND LEARN
-          </p>
-
-          <h2 className="mt-2 text-3xl font-bold text-[#293638]">
+    <div className="min-h-screen bg-[#F1F4F3] px-6 py-10">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8">
+          <h1 className="text-3xl font-bold text-[#176B70]">
             Crop Library
-          </h2>
-
-          <p className="mt-3 text-gray-600">
-            Discover different crops and learn more about growing them successfully.
+          </h1>
+          <p className="mt-2 text-[#293638]">
+            Explore crops and learn how to grow them successfully.
           </p>
-        </section>
+        </div>
 
-        <section className="mb-6">
+        <div className="mb-8 flex flex-col gap-4 md:flex-row">
           <input
             type="text"
+            placeholder="Search for a crop..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            placeholder="Search for a crop..."
-            className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-[#176B70] md:max-w-md"
+            className="w-full rounded-lg border border-gray-300 bg-white px-4 py-3 outline-none focus:border-[#176B70]"
           />
-        </section>
 
-        <section className="mb-8 flex flex-wrap gap-3">
-          {categories.map((item) => (
-            <button
-              key={item}
-              onClick={() => setCategory(item)}
-              className={`rounded-lg px-5 py-2 font-medium transition ${
-                category === item
-                  ? "bg-[#176B70] text-white"
-                  : "bg-white text-[#293638] hover:bg-gray-200"
-              }`}
+          <select
+            value={category}
+            onChange={(e) => setCategory(e.target.value)}
+            className="rounded-lg border border-gray-300 bg-white px-4 py-3"
+          >
+            <option value="All">All Categories</option>
+            <option value="Cereals">Cereals</option>
+            <option value="Legumes">Legumes</option>
+            <option value="Vegetables">Vegetables</option>
+            <option value="Tubers">Tubers</option>
+          </select>
+        </div>
+
+        <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
+          {filteredCrops.map((crop) => (
+            <div
+              key={crop.id}
+              className="flex flex-col overflow-hidden rounded-xl bg-white shadow-sm"
             >
-              {item}
-            </button>
-          ))}
-        </section>
+              <img
+                src={crop.image}
+                alt={crop.name}
+                className="h-48 w-full object-cover"
+                loading="lazy"
+              />
 
-        <p className="mb-5 text-sm text-gray-500">
-          Showing {filteredCrops.length} crops
-        </p>
+              <div className="flex flex-1 flex-col p-6">
+                <span className="mb-2 text-sm font-semibold text-[#E87961]">
+                  {crop.category}
+                </span>
 
-        {filteredCrops.length > 0 ? (
-          <section className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
-            {filteredCrops.map((crop) => (
-              <div
-                key={crop.id}
-                className="overflow-hidden rounded-xl bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-md"
-              >
-                <img
-                  src={crop.image}
-                  alt={crop.name}
-                  className="h-48 w-full object-cover"
-                  loading="lazy"
-                  onError={() => {
-                    console.log("Image failed to load:", crop.image);
-                  }}
-                />
+                <h2 className="text-xl font-bold text-[#293638]">
+                  {crop.name}
+                </h2>
 
-                <div className="p-6">
-                  <span className="rounded-full bg-[#E87961]/10 px-3 py-1 text-xs font-semibold text-[#E87961]">
-                    {crop.category}
-                  </span>
+                <p className="mt-2 text-sm text-gray-600">
+                  {crop.description}
+                </p>
 
-                  <h3 className="mt-4 text-xl font-bold text-[#176B70]">
-                    {crop.name}
-                  </h3>
-
-                  <p className="mt-2 text-sm leading-6 text-gray-600">
-                    {crop.description}
-                  </p>
-
-                  <div className="mt-5 border-t border-gray-100 pt-4">
-                    <p className="text-sm text-gray-500">
-                      <strong>Growing season:</strong> {crop.season}
-                    </p>
-
-                    <p className="mt-2 text-sm text-gray-500">
-                      <strong>Growing duration:</strong> {crop.duration}
-                    </p>
-                  </div>
-                </div>
+                <Link
+                  to={`/crops/${crop.slug}`}
+                  className="mt-5 block w-full rounded-lg bg-[#176B70] px-4 py-3 text-center font-semibold text-white hover:bg-[#12575b]"
+                >
+                  View Details
+                </Link>
               </div>
-            ))}
-          </section>
-        ) : (
-          <div className="rounded-xl bg-white p-10 text-center">
-            <p className="text-lg font-semibold text-[#293638]">
-              No crops found.
-            </p>
+            </div>
+          ))}
+        </div>
 
-            <p className="mt-2 text-gray-500">
-              Try another crop name or category.
-            </p>
-          </div>
+        {filteredCrops.length === 0 && (
+          <p className="py-10 text-center text-gray-600">
+            No crops found.
+          </p>
         )}
-      </main>
+      </div>
     </div>
   );
 }
