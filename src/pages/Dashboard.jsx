@@ -52,20 +52,19 @@ function Dashboard() {
 
   return (
     <div className="min-h-full bg-[#F1F4F3] px-4 py-6 sm:px-6 md:px-10 md:py-10">
-
       <div className="mx-auto max-w-7xl">
 
         {/* Welcome section */}
         <section className="mb-8">
-          <p className="font-medium text-sm text-[#E87961]">
+          <p className="mb-2 text-sm font-medium text-[#E87961]">
             FARMER DASHBOARD
           </p>
 
-          <h1 className="mt-2 text-2xl font-bold text-[#293638] sm:text-3xl">
+          <h1 className="text-3xl font-bold text-[#176B70]">
             Welcome back, {farmerName}!
           </h1>
 
-          <p className="mt-2 text-sm text-gray-600 sm:text-base">
+          <p className="mt-2 text-gray-600">
             {farmer?.county
               ? `Farming from ${farmer.county} County.`
               : "Here's an overview of your farming activities."}
