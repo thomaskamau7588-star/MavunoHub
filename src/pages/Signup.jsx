@@ -93,33 +93,33 @@ function Signup() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F1F4F3] flex items-center justify-center px-4 py-10">
+    <div className="flex min-h-screen items-center justify-center bg-[#F1F4F3] px-4 py-8 sm:px-6 sm:py-10">
 
-      <div className="bg-white w-full max-w-md p-8 rounded-xl shadow-md">
+      <div className="w-full max-w-md rounded-xl bg-white p-5 shadow-md sm:p-8">
 
         {/* MavunoHub Branding */}
-        <div className="text-center mb-6">
-          <h1 className="text-4xl font-bold text-[#176B70]">
+        <div className="mb-6 text-center">
+          <h1 className="text-3xl font-bold text-[#176B70] sm:text-4xl">
             MavunoHub
           </h1>
 
-          <p className="text-sm text-[#293638] mt-2">
+          <p className="mt-2 text-sm text-[#293638]">
             Growing smarter, harvesting better.
           </p>
         </div>
 
         {/* Signup Heading */}
-        <h2 className="text-2xl font-bold text-center text-[#293638] mb-2">
+        <h2 className="mb-2 text-center text-xl font-bold text-[#293638] sm:text-2xl">
           Create Account
         </h2>
 
-        <p className="text-center text-gray-500 mb-6">
+        <p className="mb-6 text-center text-sm text-gray-500 sm:text-base">
           Join MavunoHub and grow smarter.
         </p>
 
         {/* Error Message */}
         {error && (
-          <p className="bg-red-100 text-red-700 p-3 rounded-md mb-4 text-sm">
+          <p className="mb-4 rounded-md bg-red-100 p-3 text-sm text-red-700">
             {error}
           </p>
         )}
@@ -128,7 +128,7 @@ function Signup() {
         <form onSubmit={handleSubmit} className="space-y-4">
 
           <div>
-            <label className="block text-sm font-medium mb-1">
+            <label className="mb-1 block text-sm font-medium text-[#293638]">
               Full Name
             </label>
 
@@ -138,13 +138,13 @@ function Signup() {
               value={formData.fullName}
               onChange={handleChange}
               placeholder="Enter your full name"
-              className="w-full border border-gray-300 rounded-md p-3 outline-none focus:border-[#176B70]"
+              className="w-full rounded-md border border-gray-300 p-3 text-sm outline-none focus:border-[#176B70] sm:text-base"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">
+            <label className="mb-1 block text-sm font-medium text-[#293638]">
               Email Address
             </label>
 
@@ -154,13 +154,13 @@ function Signup() {
               value={formData.email}
               onChange={handleChange}
               placeholder="Enter your email"
-              className="w-full border border-gray-300 rounded-md p-3 outline-none focus:border-[#176B70]"
+              className="w-full rounded-md border border-gray-300 p-3 text-sm outline-none focus:border-[#176B70] sm:text-base"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">
+            <label className="mb-1 block text-sm font-medium text-[#293638]">
               County
             </label>
 
@@ -170,13 +170,13 @@ function Signup() {
               value={formData.county}
               onChange={handleChange}
               placeholder="Enter your county"
-              className="w-full border border-gray-300 rounded-md p-3 outline-none focus:border-[#176B70]"
+              className="w-full rounded-md border border-gray-300 p-3 text-sm outline-none focus:border-[#176B70] sm:text-base"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">
+            <label className="mb-1 block text-sm font-medium text-[#293638]">
               Password
             </label>
 
@@ -186,13 +186,13 @@ function Signup() {
               value={formData.password}
               onChange={handleChange}
               placeholder="Create a password"
-              className="w-full border border-gray-300 rounded-md p-3 outline-none focus:border-[#176B70]"
+              className="w-full rounded-md border border-gray-300 p-3 text-sm outline-none focus:border-[#176B70] sm:text-base"
               required
             />
           </div>
 
           <div>
-            <label className="block text-sm font-medium mb-1">
+            <label className="mb-1 block text-sm font-medium text-[#293638]">
               Confirm Password
             </label>
 
@@ -202,7 +202,7 @@ function Signup() {
               value={formData.confirmPassword}
               onChange={handleChange}
               placeholder="Confirm your password"
-              className="w-full border border-gray-300 rounded-md p-3 outline-none focus:border-[#176B70]"
+              className="w-full rounded-md border border-gray-300 p-3 text-sm outline-none focus:border-[#176B70] sm:text-base"
               required
             />
           </div>
@@ -210,7 +210,7 @@ function Signup() {
           <button
             type="submit"
             disabled={loading}
-            className="w-full bg-[#176B70] text-white py-3 rounded-md font-semibold hover:bg-[#12565A] transition disabled:opacity-60"
+            className="w-full rounded-md bg-[#176B70] py-3 text-sm font-semibold text-white transition hover:bg-[#12565A] disabled:opacity-60 sm:text-base"
           >
             {loading ? "Creating Account..." : "Sign Up"}
           </button>
@@ -218,11 +218,11 @@ function Signup() {
         </form>
 
         {/* Login Link */}
-        <p className="text-center text-sm text-gray-600 mt-6">
+        <p className="mt-6 text-center text-sm text-gray-600">
           Already have an account?{" "}
           <Link
             to="/login"
-            className="text-[#176B70] font-semibold hover:underline"
+            className="font-semibold text-[#176B70] hover:underline"
           >
             Login
           </Link>
