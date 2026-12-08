@@ -12,6 +12,7 @@ import FarmDetails from "./pages/FarmDetails.jsx";
 import Weather from "./pages/Weather.jsx";
 import MarketWatch from "./pages/MarketWatch.jsx";
 import FarmPlanner from "./pages/FarmPlanner.jsx";
+import FarmBudget from "./pages/FarmBudget.jsx";
 import ComingSoon from "./pages/ComingSoon.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
@@ -100,7 +101,7 @@ function App() {
         path="/farm-budget"
         element={
           <ProtectedRoute>
-            <ComingSoon title="Farm Budget" />
+            <FarmBudget />
           </ProtectedRoute>
         }
       />
