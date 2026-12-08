@@ -13,7 +13,7 @@ import Weather from "./pages/Weather.jsx";
 import MarketWatch from "./pages/MarketWatch.jsx";
 import FarmPlanner from "./pages/FarmPlanner.jsx";
 import FarmBudget from "./pages/FarmBudget.jsx";
-import ComingSoon from "./pages/ComingSoon.jsx";
+import Profile from "./pages/Profile.jsx";
 
 import ProtectedRoute from "./components/ProtectedRoute.jsx";
 
@@ -110,7 +110,7 @@ function App() {
         path="/profile"
         element={
           <ProtectedRoute>
-            <ComingSoon title="My Profile" />
+            <Profile />
           </ProtectedRoute>
         }
       />
