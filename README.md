@@ -94,23 +94,6 @@ Open the local URL displayed in your terminal, usually:
 
 npm run build
 
-
-## Screenshots
-
-Screenshots of the application can be added here to demonstrate its main pages and functionality.
-
-Suggested screenshots:
-
-- Landing Page
-- Login and Sign Up
-- Dashboard
-- Crop Library
-- My Farm
-- Weather
-- Market Watch
-- Farm Planner
-- Farm Budget
-
 ## Challenges and Lessons Learned
 
 During development, the project provided practical experience in:
