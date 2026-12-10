@@ -145,7 +145,7 @@ https://github.com/thomaskamau7588-star/MavunoHub
 
 ## Author
 
-Developed as a React frontend capstone project.
+Thomas 
 
 ## License
 
