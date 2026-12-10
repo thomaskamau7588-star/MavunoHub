@@ -26,9 +26,7 @@ function Navbar() {
   return (
     <nav className="bg-[#176B70] px-4 py-4 text-white sm:px-6">
       <div className="mx-auto max-w-7xl">
-
         <div className="flex items-center justify-between gap-4">
-
           <Link
             to="/dashboard"
             onClick={closeMenu}
@@ -46,7 +44,6 @@ function Navbar() {
 
           {/* Desktop navigation */}
           <div className="hidden flex-wrap items-center justify-end gap-x-5 gap-y-3 text-sm font-medium md:flex">
-
             <Link to="/dashboard" className={linkStyle}>
               Dashboard
             </Link>
@@ -85,14 +82,12 @@ function Navbar() {
             >
               Logout
             </button>
-
           </div>
         </div>
 
         {/* Mobile navigation */}
         {menuOpen && (
           <div className="mt-5 flex flex-col gap-4 border-t border-white/20 pt-5 pb-2 text-sm font-medium md:hidden">
-
             <Link to="/dashboard" onClick={closeMenu}>
               Dashboard
             </Link>
@@ -131,10 +126,8 @@ function Navbar() {
             >
               Logout
             </button>
-
           </div>
         )}
-
       </div>
     </nav>
   );
