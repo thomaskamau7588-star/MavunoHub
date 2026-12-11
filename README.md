@@ -26,25 +26,25 @@ The platform brings together crop-growing guides, farm management tools, weather
 
  Technology - Purpose 
 
- React - Building the user interface 
- JavaScript - Application functionality 
- Tailwind CSS - Styling and responsive design 
- Firebase Authentication - User registration and login 
- Cloud Firestore - Cloud database and data storage 
- React Router - Application navigation 
- Vite - Development and build tool 
- Open-Meteo API - Weather information 
+ React - Building the user interface.
+ 
+ JavaScript - Application functionality.
+ 
+ Tailwind CSS - Styling and responsive design.
+ 
+ Firebase Authentication - User registration and login.
+ 
+ Cloud Firestore - Cloud database and data storage.
+ 
+ React Router - Application navigation.
+ 
+ Vite - Development and build tool.
+ 
+ Open-Meteo API - Weather information. 
 
 ## Getting Started
 
 Follow these instructions to run the project locally.
-
-### Prerequisites
-
-- Node.js
-- npm
-- Git
-- A Firebase account
 
 ### 1. Clone the Repository
 
